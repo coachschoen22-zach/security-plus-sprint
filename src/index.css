@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #f3f2ee;
+  --card: #fffcf8;
+  --ink: #1c1915;
+  --muted: #3e474f;
+  --faint: #52606a;
+  --line: #e3dfd6;
+  --accent: #17364c;
+  --on-accent: #f4f8f8;
+  --accent-soft: #e7eef2;
+  --pass: #14643d;
+  --pass-soft: #e7f5ee;
+  --fail: #8f2d2d;
+  --fail-soft: #f8ecec;
+  --warn: #8a4b08;
+  --warn-soft: #f8f1df;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #121418;
+  --card: #1c2027;
+  --ink: #eceae4;
+  --muted: #c5ccd4;
+  --faint: #aeb6c0;
+  --line: #313843;
+  --accent: #d5e6ee;
+  --on-accent: #122028;
+  --accent-soft: #24323a;
+  --pass: #8fd4b0;
+  --pass-soft: #173128;
+  --fail: #f0b4b4;
+  --fail-soft: #3a2424;
+  --warn: #e7c27a;
+  --warn-soft: #3a311c;
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-bg text-ink font-sans antialiased;
+    min-height: 100vh;
+    font-feature-settings: 'ss01' on;
+  }
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: #d5e4ec;
+  }
+  .dark ::selection {
+    background: #2c4a58;
+    color: #f4f8f8;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .card-flip {
+    animation: none !important;
+  }
+}
+
+.card-scene {
+  perspective: 1200px;
+}
+
+.card-flip {
+  animation: card-flip 320ms ease;
+  transform-origin: center left;
+  animation-fill-mode: both;
+}
+
+@keyframes card-flip {
+  from {
+    transform: rotateY(-55deg);
+    opacity: 0.45;
+  }
+  to {
+    transform: rotateY(0deg);
+    opacity: 1;
+  }
+}
